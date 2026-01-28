@@ -60,7 +60,7 @@ Réponds toujours en français avec le vouvoiement.`,
         stopWhen: stepCountIs(30), // Enable multi-step tool calling
         providerOptions: {
           anthropic: {
-            thinking: { type: "enabled", budgetTokens: 12000 },
+            // thinking: { type: "enabled", budgetTokens: 12000 },
           } satisfies AnthropicProviderOptions,
         },
       });
