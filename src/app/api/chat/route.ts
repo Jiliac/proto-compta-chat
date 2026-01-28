@@ -13,7 +13,12 @@ export async function POST(req: Request) {
   const stream = createUIMessageStream({
     execute: async ({ writer }) => {
       const result = streamText({
-        model: anthropic("claude-sonnet-4-20250514"),
+        model: anthropic("claude-sonnet-4-5-20250929", {
+          thinking: {
+            type: "enabled",
+            budgetTokens: 10000,
+          },
+        }),
         system: `Tu es un assistant juridique spécialisé dans la création d'entreprise en France.
 Tu aides les entrepreneurs à choisir entre SASU, SARL, EURL et auto-entreprise.
 Réponds toujours en français avec le vouvoiement.`,
