@@ -1,6 +1,8 @@
 "use client";
 
-import { useChat, DefaultChatTransport } from "@ai-sdk/react";
+import { useState } from "react";
+import { useChat } from "@ai-sdk/react";
+import { DefaultChatTransport } from "ai";
 import {
   Conversation,
   ConversationContent,
@@ -10,24 +12,21 @@ import { Message, MessageContent } from "@/components/ai-elements/message";
 import {
   PromptInput,
   PromptInputTextarea,
+  PromptInputFooter,
   PromptInputSubmit,
 } from "@/components/ai-elements/prompt-input";
-import { renderParts } from "@/components/render-parts";
+import { renderParts, type MessagePart } from "@/components/render-parts";
 
 export default function ChatPage() {
-  const { messages, sendMessage, isLoading, input, setInput } = useChat({
-    transport: new DefaultChatTransport({ body: {} }),
+  const [input, setInput] = useState("");
+  const { messages, sendMessage, status } = useChat({
+    transport: new DefaultChatTransport({
+      api: "/api/chat",
+    }),
   });
 
-  const handleSubmit = () => {
-    if (input.trim()) {
-      sendMessage({ role: "user", parts: [{ type: "text", text: input }] });
-      setInput("");
-    }
-  };
-
   return (
-    <div className="flex h-screen flex-col">
+    <div className="mx-auto flex h-screen max-w-2xl flex-col">
       <Conversation className="flex-1">
         <ConversationContent>
           {messages.length === 0 ? (
@@ -37,9 +36,15 @@ export default function ChatPage() {
             />
           ) : (
             messages.map((message) => (
-              <Message key={message.id} role={message.role}>
-                <MessageContent role={message.role}>
-                  {renderParts(message.parts)}
+              <Message key={message.id} from={message.role}>
+                <MessageContent>
+                  {message.role === "user" ? (
+                    renderParts(message.parts as MessagePart[])
+                  ) : (
+                    <div className="flex flex-col gap-2">
+                      {renderParts(message.parts as MessagePart[])}
+                    </div>
+                  )}
                 </MessageContent>
               </Message>
             ))
@@ -49,14 +54,25 @@ export default function ChatPage() {
 
       <div className="border-t p-4">
         <PromptInput
-          value={input}
-          onValueChange={setInput}
-          onSubmit={handleSubmit}
-          isLoading={isLoading}
-          className="mx-auto max-w-3xl"
+          onSubmit={({ text }) => {
+            if (text.trim()) {
+              sendMessage({
+                role: "user",
+                parts: [{ type: "text", text }],
+              });
+              setInput("");
+            }
+          }}
         >
-          <PromptInputTextarea placeholder="Posez votre question..." />
-          <PromptInputSubmit />
+          <PromptInputTextarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Posez votre question..."
+          />
+          <PromptInputFooter>
+            <div />
+            <PromptInputSubmit status={status} />
+          </PromptInputFooter>
         </PromptInput>
       </div>
     </div>

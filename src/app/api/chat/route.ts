@@ -18,7 +18,6 @@ export async function POST(req: Request) {
 Tu aides les entrepreneurs à choisir entre SASU, SARL, EURL et auto-entreprise.
 Réponds toujours en français avec le vouvoiement.`,
         messages: await convertToModelMessages(messages),
-        maxSteps: 10,
       });
 
       await streamToUI(result, writer);
