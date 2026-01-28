@@ -9,10 +9,10 @@ importers:
     dependencies:
       "@ai-sdk/anthropic":
         specifier: ^3.0.28
-        version: 3.0.28(zod@4.3.6)
+        version: 3.0.28(zod@3.25.76)
       "@ai-sdk/react":
         specifier: ^3.0.59
-        version: 3.0.59(react@19.2.3)(zod@4.3.6)
+        version: 3.0.59(react@19.2.3)(zod@3.25.76)
       "@radix-ui/react-collapsible":
         specifier: ^1.1.12
         version: 1.1.12(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -54,13 +54,13 @@ importers:
         version: 1.0.1(react@19.2.3)
       "@tavily/ai-sdk":
         specifier: ^0.4.1
-        version: 0.4.1(ai@6.0.57(zod@4.3.6))(zod@4.3.6)
+        version: 0.4.1(ai@6.0.57(zod@3.25.76))(zod@3.25.76)
       "@tavily/core":
         specifier: ^0.7.1
         version: 0.7.1
       ai:
         specifier: ^6.0.57
-        version: 6.0.57(zod@4.3.6)
+        version: 6.0.57(zod@3.25.76)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -70,6 +70,9 @@ importers:
       cmdk:
         specifier: ^1.1.1
         version: 1.1.1(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      gray-matter:
+        specifier: ^4.0.3
+        version: 4.0.3
       lucide-react:
         specifier: ^0.563.0
         version: 0.563.0(react@19.2.3)
@@ -100,6 +103,9 @@ importers:
       use-stick-to-bottom:
         specifier: ^1.1.2
         version: 1.1.2(react@19.2.3)
+      zod:
+        specifier: ^3.25.76
+        version: 3.25.76
     devDependencies:
       "@tailwindcss/postcss":
         specifier: ^4
@@ -2201,6 +2207,12 @@ packages:
       }
     engines: { node: ">=8" }
 
+  argparse@1.0.10:
+    resolution:
+      {
+        integrity: sha512-o5Roy6tNG4SL/FOkCAN6RzjiakZS25RLYFrcMttJqbdd8BWrnA+fGz57iN5Pb06pvBGvl5gQ0B48dJlslXvoTg==,
+      }
+
   argparse@2.0.1:
     resolution:
       {
@@ -3227,6 +3239,14 @@ packages:
       }
     engines: { node: ^18.18.0 || ^20.9.0 || >=21.1.0 }
 
+  esprima@4.0.1:
+    resolution:
+      {
+        integrity: sha512-eGuFFw7Upda+g4p+QHvnW0RyTX/SVeJBDM/gCtMARO0cLuT2HcEKnTPvhjV6aGeqrCB/sbNop0Kszm0jsaWU4A==,
+      }
+    engines: { node: ">=4" }
+    hasBin: true
+
   esquery@1.7.0:
     resolution:
       {
@@ -3267,6 +3287,13 @@ packages:
         integrity: sha512-Vo1ab+QXPzZ4tCa8SwIHJFaSzy4R6SHf7BY79rFBDf0idraZWAkYrDjDj8uWaSm3S2TK+hJ7/t1CEmZ7jXw+pg==,
       }
     engines: { node: ">=18.0.0" }
+
+  extend-shallow@2.0.1:
+    resolution:
+      {
+        integrity: sha512-zCnTtlxNoAiDc3gqY2aYAWFx7XWWiasuF2K8Me5WbN8otHKTUKBwjPtNpRs/rbUZm7KxWAaNj7P1a/p52GbVug==,
+      }
+    engines: { node: ">=0.10.0" }
 
   extend@3.0.2:
     resolution:
@@ -3515,6 +3542,13 @@ packages:
       {
         integrity: sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==,
       }
+
+  gray-matter@4.0.3:
+    resolution:
+      {
+        integrity: sha512-5v6yZd4JK3eMI3FqqCouswVqwugaA9r4dNZB1wwcmrD02QkV5H0y7XBQW8QwQqEaZY1pM9aqORSORhJRdNK44Q==,
+      }
+    engines: { node: ">=6.0" }
 
   hachure-fill@0.5.2:
     resolution:
@@ -3826,6 +3860,13 @@ packages:
         integrity: sha512-AAB9hiomQs5DXWcRB1rqsxGUstbRroFOPPVAomNk/3XHR5JyEZChOyTWe2oayKnsSsr/kcGqF+z6yuH6HHpN0A==,
       }
 
+  is-extendable@0.1.1:
+    resolution:
+      {
+        integrity: sha512-5BMULNob1vgFX6EjQw5izWDxrecWK9AM72rugNr0TFldMOi0fj6Jk+zeKIt0xGj4cEfQIJth4w3OKWOJ4f+AFw==,
+      }
+    engines: { node: ">=0.10.0" }
+
   is-extglob@2.1.1:
     resolution:
       {
@@ -3996,6 +4037,13 @@ packages:
         integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==,
       }
 
+  js-yaml@3.14.2:
+    resolution:
+      {
+        integrity: sha512-PMSmkqxr106Xa156c2M265Z+FTrPl+oxd/rgOQy2tijQeK5TxQ43psO1ZCwhVOSdnn+RzkzlRz/eY4BgJBYVpg==,
+      }
+    hasBin: true
+
   js-yaml@4.1.1:
     resolution:
       {
@@ -4075,6 +4123,13 @@ packages:
       {
         integrity: sha512-Ls993zuzfayK269Svk9hzpeGUKob/sIgZzyHYdjQoAdQetRKpOLj+k/QQQ/6Qi0Yz65mlROrfd+Ev+1+7dz9Kw==,
       }
+
+  kind-of@6.0.3:
+    resolution:
+      {
+        integrity: sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==,
+      }
+    engines: { node: ">=0.10.0" }
 
   langium@3.3.1:
     resolution:
@@ -5298,6 +5353,13 @@ packages:
         integrity: sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==,
       }
 
+  section-matter@1.0.0:
+    resolution:
+      {
+        integrity: sha512-vfD3pmTzGpufjScBh50YHKzEu2lxBWhVEHsNGoEXmCmn2hKGfeNLYMzCJpe8cD7gqX7TJluOVpBkAequ6dgMmA==,
+      }
+    engines: { node: ">=4" }
+
   semver@6.3.1:
     resolution:
       {
@@ -5402,6 +5464,12 @@ packages:
         integrity: sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q==,
       }
 
+  sprintf-js@1.0.3:
+    resolution:
+      {
+        integrity: sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==,
+      }
+
   stable-hash@0.0.5:
     resolution:
       {
@@ -5469,6 +5537,13 @@ packages:
       {
         integrity: sha512-IwfBptatlO+QCJUo19AqvrPNqlVMpW9YEL2LIVY+Rpv2qsjCGxaDLNRgeGsQWJhfItebuJhsGSLjaBbNSQ+ieg==,
       }
+
+  strip-bom-string@1.0.0:
+    resolution:
+      {
+        integrity: sha512-uCC2VHvQRYu+lMh4My/sFNmF2klFymLX1wHJeXnbEJERpV/ZsVuonzerjfrGpIGF7LBVa1O7i9kjiWvJiFck8g==,
+      }
+    engines: { node: ">=0.10.0" }
 
   strip-bom@3.0.0:
     resolution:
@@ -5950,6 +6025,12 @@ packages:
     peerDependencies:
       zod: ^3.25.0 || ^4.0.0
 
+  zod@3.25.76:
+    resolution:
+      {
+        integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==,
+      }
+
   zod@4.3.6:
     resolution:
       {
@@ -5963,34 +6044,34 @@ packages:
       }
 
 snapshots:
-  "@ai-sdk/anthropic@3.0.28(zod@4.3.6)":
+  "@ai-sdk/anthropic@3.0.28(zod@3.25.76)":
     dependencies:
       "@ai-sdk/provider": 3.0.5
-      "@ai-sdk/provider-utils": 4.0.10(zod@4.3.6)
-      zod: 4.3.6
+      "@ai-sdk/provider-utils": 4.0.10(zod@3.25.76)
+      zod: 3.25.76
 
-  "@ai-sdk/gateway@3.0.25(zod@4.3.6)":
+  "@ai-sdk/gateway@3.0.25(zod@3.25.76)":
     dependencies:
       "@ai-sdk/provider": 3.0.5
-      "@ai-sdk/provider-utils": 4.0.10(zod@4.3.6)
+      "@ai-sdk/provider-utils": 4.0.10(zod@3.25.76)
       "@vercel/oidc": 3.1.0
-      zod: 4.3.6
+      zod: 3.25.76
 
-  "@ai-sdk/provider-utils@4.0.10(zod@4.3.6)":
+  "@ai-sdk/provider-utils@4.0.10(zod@3.25.76)":
     dependencies:
       "@ai-sdk/provider": 3.0.5
       "@standard-schema/spec": 1.1.0
       eventsource-parser: 3.0.6
-      zod: 4.3.6
+      zod: 3.25.76
 
   "@ai-sdk/provider@3.0.5":
     dependencies:
       json-schema: 0.4.0
 
-  "@ai-sdk/react@3.0.59(react@19.2.3)(zod@4.3.6)":
+  "@ai-sdk/react@3.0.59(react@19.2.3)(zod@3.25.76)":
     dependencies:
-      "@ai-sdk/provider-utils": 4.0.10(zod@4.3.6)
-      ai: 6.0.57(zod@4.3.6)
+      "@ai-sdk/provider-utils": 4.0.10(zod@3.25.76)
+      ai: 6.0.57(zod@3.25.76)
       react: 19.2.3
       swr: 2.3.8(react@19.2.3)
       throttleit: 2.1.0
@@ -6921,11 +7002,11 @@ snapshots:
       postcss: 8.5.6
       tailwindcss: 4.1.18
 
-  "@tavily/ai-sdk@0.4.1(ai@6.0.57(zod@4.3.6))(zod@4.3.6)":
+  "@tavily/ai-sdk@0.4.1(ai@6.0.57(zod@3.25.76))(zod@3.25.76)":
     dependencies:
       "@tavily/core": 0.6.4
-      ai: 6.0.57(zod@4.3.6)
-      zod: 4.3.6
+      ai: 6.0.57(zod@3.25.76)
+      zod: 3.25.76
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -7279,13 +7360,13 @@ snapshots:
 
   agent-base@7.1.4: {}
 
-  ai@6.0.57(zod@4.3.6):
+  ai@6.0.57(zod@3.25.76):
     dependencies:
-      "@ai-sdk/gateway": 3.0.25(zod@4.3.6)
+      "@ai-sdk/gateway": 3.0.25(zod@3.25.76)
       "@ai-sdk/provider": 3.0.5
-      "@ai-sdk/provider-utils": 4.0.10(zod@4.3.6)
+      "@ai-sdk/provider-utils": 4.0.10(zod@3.25.76)
       "@opentelemetry/api": 1.9.0
-      zod: 4.3.6
+      zod: 3.25.76
 
   ajv@6.12.6:
     dependencies:
@@ -7297,6 +7378,10 @@ snapshots:
   ansi-styles@4.3.0:
     dependencies:
       color-convert: 2.0.1
+
+  argparse@1.0.10:
+    dependencies:
+      sprintf-js: 1.0.3
 
   argparse@2.0.1: {}
 
@@ -8103,6 +8188,8 @@ snapshots:
       acorn-jsx: 5.3.2(acorn@8.15.0)
       eslint-visitor-keys: 4.2.1
 
+  esprima@4.0.1: {}
+
   esquery@1.7.0:
     dependencies:
       estraverse: 5.3.0
@@ -8118,6 +8205,10 @@ snapshots:
   esutils@2.0.3: {}
 
   eventsource-parser@3.0.6: {}
+
+  extend-shallow@2.0.1:
+    dependencies:
+      is-extendable: 0.1.1
 
   extend@3.0.2: {}
 
@@ -8255,6 +8346,13 @@ snapshots:
   gopd@1.2.0: {}
 
   graceful-fs@4.2.11: {}
+
+  gray-matter@4.0.3:
+    dependencies:
+      js-yaml: 3.14.2
+      kind-of: 6.0.3
+      section-matter: 1.0.0
+      strip-bom-string: 1.0.0
 
   hachure-fill@0.5.2: {}
 
@@ -8503,6 +8601,8 @@ snapshots:
 
   is-decimal@2.0.1: {}
 
+  is-extendable@0.1.1: {}
+
   is-extglob@2.1.1: {}
 
   is-finalizationregistry@1.1.1:
@@ -8596,6 +8696,11 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
+  js-yaml@3.14.2:
+    dependencies:
+      argparse: 1.0.10
+      esprima: 4.0.1
+
   js-yaml@4.1.1:
     dependencies:
       argparse: 2.0.1
@@ -8632,6 +8737,8 @@ snapshots:
       json-buffer: 3.0.1
 
   khroma@2.1.0: {}
+
+  kind-of@6.0.3: {}
 
   langium@3.3.1:
     dependencies:
@@ -9609,6 +9716,11 @@ snapshots:
 
   scheduler@0.27.0: {}
 
+  section-matter@1.0.0:
+    dependencies:
+      extend-shallow: 2.0.1
+      kind-of: 6.0.3
+
   semver@6.3.1: {}
 
   semver@7.7.3: {}
@@ -9716,6 +9828,8 @@ snapshots:
 
   space-separated-tokens@2.0.2: {}
 
+  sprintf-js@1.0.3: {}
+
   stable-hash@0.0.5: {}
 
   stop-iteration-iterator@1.1.0:
@@ -9797,6 +9911,8 @@ snapshots:
     dependencies:
       character-entities-html4: 2.1.0
       character-entities-legacy: 3.0.0
+
+  strip-bom-string@1.0.0: {}
 
   strip-bom@3.0.0: {}
 
@@ -10122,6 +10238,8 @@ snapshots:
   zod-validation-error@4.0.2(zod@4.3.6):
     dependencies:
       zod: 4.3.6
+
+  zod@3.25.76: {}
 
   zod@4.3.6: {}
 
