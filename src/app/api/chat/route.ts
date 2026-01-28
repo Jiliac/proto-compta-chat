@@ -10,17 +10,7 @@ import { tavilySearch } from "@tavily/ai-sdk";
 import { streamToUI } from "@/lib/stream-to-ui";
 import { loadSkillTool } from "@/lib/tools/load-skill";
 import { suggestTool } from "@/lib/tools/suggest";
-
-const FRENCH_LEGAL_DOMAINS = [
-  "service-public.fr",
-  "legifrance.gouv.fr",
-  "entreprendre.service-public.fr",
-  "bpifrance-creation.fr",
-  "bofip.impots.gouv.fr",
-  "economie.gouv.fr",
-  "urssaf.fr",
-  "infogreffe.fr",
-];
+import { FRENCH_LEGAL_DOMAINS } from "@/lib/tools/tavily";
 
 export async function POST(req: Request) {
   let body: { messages?: unknown };
@@ -53,7 +43,8 @@ Utilise-le quand tu as besoin de:
 - Trouver des informations officielles récentes
 - Confirmer des obligations légales ou fiscales
 
-Cite toujours tes sources quand tu utilises des informations de la recherche.
+Note: Les sources de tavilySearch sont automatiquement affichées dans un composant "Sources" en bas de ta réponse. Ne les liste PAS manuellement dans ton texte.
+
 Réponds toujours en français avec le vouvoiement.`,
         messages: await convertToModelMessages(messages),
         tools: {
@@ -66,7 +57,7 @@ Réponds toujours en français avec le vouvoiement.`,
           loadSkill: loadSkillTool,
           suggest: suggestTool,
         },
-        stopWhen: stepCountIs(10), // Enable multi-step tool calling
+        stopWhen: stepCountIs(30), // Enable multi-step tool calling
         providerOptions: {
           anthropic: {
             thinking: { type: "enabled", budgetTokens: 12000 },

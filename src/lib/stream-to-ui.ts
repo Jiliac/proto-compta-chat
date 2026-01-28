@@ -1,4 +1,5 @@
 import type { StreamTextResult } from "ai";
+import { isTavilyOutput, extractSourcesFromTavily } from "@/lib/tools/tavily";
 
 /**
  * Manual implementation of stream-to-UI conversion.
@@ -82,14 +83,31 @@ export async function streamToUI(
         break;
 
       // Tool result → tool-output-available
-      case "tool-result":
+      case "tool-result": {
         writer.write({
           type: "tool-output-available",
           toolCallId: part.toolCallId,
           output: part.output,
           dynamic: part.dynamic,
         });
+
+        // Extract sources from Tavily search results
+        if (part.toolName === "tavilySearch" && isTavilyOutput(part.output)) {
+          const sources = extractSourcesFromTavily(
+            part.output,
+            part.toolCallId,
+          );
+          for (const source of sources) {
+            writer.write({
+              type: "source-url",
+              sourceId: source.id,
+              url: source.url,
+              title: source.title,
+            });
+          }
+        }
         break;
+      }
 
       // Tool error → tool-output-error
       case "tool-error":
@@ -132,7 +150,7 @@ export async function streamToUI(
         if ("sourceType" in part && part.sourceType === "url") {
           writer.write({
             type: "source-url",
-            id: part.id,
+            sourceId: part.id,
             url: part.url,
             title: part.title,
           });
