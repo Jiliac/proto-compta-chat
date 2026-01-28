@@ -9,6 +9,7 @@ import { anthropic, AnthropicProviderOptions } from "@ai-sdk/anthropic";
 import { tavilySearch } from "@tavily/ai-sdk";
 import { streamToUI } from "@/lib/stream-to-ui";
 import { loadSkillTool } from "@/lib/tools/load-skill";
+import { suggestTool } from "@/lib/tools/suggest";
 
 const FRENCH_LEGAL_DOMAINS = [
   "service-public.fr",
@@ -63,6 +64,7 @@ Réponds toujours en français avec le vouvoiement.`,
             includeAnswer: true,
           }),
           loadSkill: loadSkillTool,
+          suggest: suggestTool,
         },
         stopWhen: stepCountIs(10), // Enable multi-step tool calling
         providerOptions: {

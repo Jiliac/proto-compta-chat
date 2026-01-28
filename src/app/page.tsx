@@ -42,7 +42,23 @@ export default function ChatPage() {
                     renderParts(message.parts as MessagePart[])
                   ) : (
                     <div className="flex flex-col gap-2">
-                      {renderParts(message.parts as MessagePart[])}
+                      {renderParts(message.parts as MessagePart[], {
+                        onSuggestionClick: (suggestion) => {
+                          // Validate suggestion is a reasonable string
+                          if (
+                            typeof suggestion !== "string" ||
+                            suggestion.length > 500
+                          ) {
+                            return;
+                          }
+                          const text = suggestion.trim();
+                          if (!text) return;
+                          sendMessage({
+                            role: "user",
+                            parts: [{ type: "text", text }],
+                          });
+                        },
+                      })}
                     </div>
                   )}
                 </MessageContent>

@@ -24,6 +24,7 @@ import {
   ToolOutput,
 } from "@/components/ai-elements/tool";
 import { MessageResponse } from "@/components/ai-elements/message";
+import { Suggestion, Suggestions } from "@/components/ai-elements/suggestion";
 
 export type MessagePart = {
   type: string;
@@ -41,7 +42,23 @@ export type MessagePart = {
   errorText?: string;
 };
 
-function renderPart(part: MessagePart, index: number) {
+interface RenderOptions {
+  onSuggestionClick?: (suggestion: string) => void;
+}
+
+function isSuggestOutput(value: unknown): value is { suggestions: string[] } {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "suggestions" in value &&
+    Array.isArray((value as { suggestions: unknown }).suggestions) &&
+    (value as { suggestions: unknown[] }).suggestions.every(
+      (s) => typeof s === "string",
+    )
+  );
+}
+
+function renderPart(part: MessagePart, index: number, options?: RenderOptions) {
   switch (part.type) {
     case "text":
       return <MessageResponse key={index}>{part.text}</MessageResponse>;
@@ -87,7 +104,27 @@ function renderPart(part: MessagePart, index: number) {
           </CodeBlock>
         );
       }
-      // Handle static tools (tool-${toolName})
+      // Handle suggest tool specially - render as clickable suggestions
+      if (
+        part.type === "tool-suggest" ||
+        (part.type.startsWith("tool-") && part.toolName === "suggest")
+      ) {
+        if (isSuggestOutput(part.output)) {
+          return (
+            <Suggestions key={`suggestions-${index}`}>
+              {part.output.suggestions.map((suggestion, idx) => (
+                <Suggestion
+                  key={`${idx}-${suggestion}`}
+                  suggestion={suggestion}
+                  onClick={options?.onSuggestionClick}
+                />
+              ))}
+            </Suggestions>
+          );
+        }
+        return null; // Don't render if no suggestions yet
+      }
+      // Handle other static tools (tool-${toolName})
       if (part.type.startsWith("tool-")) {
         const { toolName, toolCallId, input, output, state, errorText } = part;
         const toolState =
@@ -114,14 +151,14 @@ function renderPart(part: MessagePart, index: number) {
   }
 }
 
-export function renderParts(parts: MessagePart[]) {
+export function renderParts(parts: MessagePart[], options?: RenderOptions) {
   // Collect sources to group at the end
   const sourceParts = parts.filter((p) => p.type === "source-url");
 
   // Render parts in their original order (preserves stream order)
   const rendered = parts
     .filter((p) => p.type !== "source-url")
-    .map((part, index) => renderPart(part, index));
+    .map((part, index) => renderPart(part, index, options));
 
   // Add grouped sources at the end
   if (sourceParts.length > 0) {

@@ -127,8 +127,19 @@ export async function streamToUI(
         writer.write(part);
         break;
 
-      // Ignored events
+      // Source events - forward URL sources to UI
       case "source":
+        if ("sourceType" in part && part.sourceType === "url") {
+          writer.write({
+            type: "source-url",
+            id: part.id,
+            url: part.url,
+            title: part.title,
+          });
+        }
+        break;
+
+      // Ignored events
       case "file":
       case "raw":
         break;
